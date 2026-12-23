@@ -1644,12 +1644,12 @@ class TutorialExporter():
             printer = qt.QPrinter(qt.QPrinter.PrinterResolution)
             printer.setOutputFormat(qt.QPrinter.PdfFormat)
             printer.setOutputFileName(temp_path)
-            printer.setPaperSize(qt.QPageSize.A4)
-            printer.setOrientation(qt.QPrinter.Landscape)
+            printer.setPageSize(qt.QPageSize(qt.QPageSize.A4))
+            printer.setPageOrientation(qt.QPageLayout.Landscape)
 
             doc = qt.QTextDocument()
             doc.setHtml(self.ToHtml(palette=palette, theme=theme, embed=True))
-            doc.setPageSize(qt.QSizeF(printer.pageRect().size()))
+            doc.setPageSize(qt.QSizeF(printer.pageRect(qt.QPrinter.DevicePixel).size()))
             doc.print_(printer)
             
             with open(temp_path, 'rb') as f:
