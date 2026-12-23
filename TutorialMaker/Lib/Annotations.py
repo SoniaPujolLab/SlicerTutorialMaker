@@ -207,12 +207,7 @@ class Annotation:
             arrowP2 = arrowLine.p1() + qt.QPointF(math.sin(arrowAngle + math.pi - math.pi / arrowRatio) * arrowHeadSize,
                                                   math.cos(arrowAngle + math.pi - math.pi / arrowRatio) * arrowHeadSize)
 
-            arrowHeadPolygon = qt.QPolygonF()
-            arrowHeadPolygon.clear()
-
-            arrowHeadPolygon.append(arrowLine.p1())
-            arrowHeadPolygon.append(arrowP1)
-            arrowHeadPolygon.append(arrowP2)
+            arrowHeadPolygon = qt.QPolygonF([arrowLine.p1(), arrowP1, arrowP2])
 
             painter.drawLine(arrowLine)
             painter.drawPolygon(arrowHeadPolygon)
@@ -255,12 +250,7 @@ class Annotation:
             arrowP2 = arrowLine.p1() + qt.QPointF(math.sin(arrowAngle + math.pi - math.pi / arrowRatio) * arrowHeadSize,
                                                   math.cos(arrowAngle + math.pi - math.pi / arrowRatio) * arrowHeadSize)
 
-            arrowHeadPolygon = qt.QPolygonF()
-            arrowHeadPolygon.clear()
-
-            arrowHeadPolygon.append(arrowLine.p1())
-            arrowHeadPolygon.append(arrowP1)
-            arrowHeadPolygon.append(arrowP2)
+            arrowHeadPolygon = qt.QPolygonF([arrowLine.p1(), arrowP1, arrowP2])
 
             painter.drawLine(arrowLine)
             painter.drawPolygon(arrowHeadPolygon)
@@ -288,7 +278,7 @@ class Annotation:
 
             # Calculate text size
             textHeight = len(textLines) * fHeight # + (len(textLines) - 1) * lineSpacing
-            textWidth = max(fontMetrics.width(line) for line in textLines)
+            textWidth = max(fontMetrics.horizontalAdvance(line) for line in textLines)
 
             # Calculate the position of the text box (center)
             topLeft = qt.QPoint(arrowTail[0] - textWidth / 2,arrowTail[1] - textHeight / 2)
@@ -394,7 +384,7 @@ class Annotation:
                     textTokens = tLines.split()
                     line = ""
                     for token in textTokens:
-                        if fontMetrics.width(line + token) > textBoxBottomRight[0] - textBoxTopLeft[0] - xPadding:
+                        if fontMetrics.horizontalAdvance(line + token) > textBoxBottomRight[0] - textBoxTopLeft[0] - xPadding:
                             if line:
                                 displayLines.append(copy.deepcopy(line))
                             line = f"{token} "
@@ -403,8 +393,8 @@ class Annotation:
                     displayLines.append(line)
 
                 for line in displayLines:
-                    if fontMetrics.width(line) > maxWidth:
-                        maxWidth = fontMetrics.width(line)
+                    if fontMetrics.horizontalAdvance(line) > maxWidth:
+                        maxWidth = fontMetrics.horizontalAdvance(line)
                 
                 maxHeight = len(displayLines)*(fHeight + lineSpacing) - lineSpacing
 
@@ -458,7 +448,7 @@ class Annotation:
                     textTokens = tLines.split()
                     line = ""
                     for token in textTokens:
-                        if fontMetrics.width(line + token) > textBoxBottomRight[0] - textBoxTopLeft[0] - xPadding:
+                        if fontMetrics.horizontalAdvance(line + token) > textBoxBottomRight[0] - textBoxTopLeft[0] - xPadding:
                             displayLines.append(copy.deepcopy(line))
                             line = f"{token} "
                             continue
@@ -484,7 +474,7 @@ class Annotation:
                 painter.setPen(pen)
 
                 for lineIndex, line in enumerate(displayLines):
-                    right_whitespace = fontMetrics.width(line) - (textBoxBottomRight[0] - textBoxTopLeft[0] - xPadding)
+                    right_whitespace = fontMetrics.horizontalAdvance(line) - (textBoxBottomRight[0] - textBoxTopLeft[0] - xPadding)
                     painter.drawText(textStart[0] - right_whitespace/2, (textStart[1] - top_whitespace/2) + lineSpacing + fHeight*lineIndex, line)
 
                 self.setSelectionBoundingBox(targetPos[0], targetPos[1], targetPos[0] + optX, targetPos[1] + optY)
